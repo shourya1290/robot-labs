@@ -1,0 +1,36 @@
+{
+  "name": "robot-labs",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:line-follower": "npm --workspace=@robot-labs/line-follower run dev",
+    "dev:maze-solver": "npm --workspace=@robot-labs/maze-solver run dev",
+    "build": "npm --workspace=@robot-labs/line-follower run build && npm --workspace=@robot-labs/maze-solver run build",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "typecheck": "tsc --noEmit -p packages/core/tsconfig.json && tsc --noEmit -p packages/ui-kit/tsconfig.json && tsc --noEmit -p apps/line-follower/tsconfig.json && tsc --noEmit -p apps/maze-solver/tsconfig.json",
+    "lint": "npm run typecheck && npm test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.50.0",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.7",
+    "vitest": "^2.1.8"
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  }
+}

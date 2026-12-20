@@ -1,0 +1,9 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "paths": {
+      "@robot-labs/core": ["../core/src/index.ts"]
+    }
+  },
+  "include": ["src"]
+}
